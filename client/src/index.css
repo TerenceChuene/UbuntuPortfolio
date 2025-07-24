@@ -65,6 +65,23 @@
     @apply font-sans antialiased bg-background text-foreground overflow-hidden select-none;
     font-family: 'Inter', 'Ubuntu', sans-serif;
   }
+
+  /* Responsive breakpoints */
+  @media (max-width: 768px) {
+    .dock-item {
+      @apply w-10 h-10;
+    }
+    
+    .window-shadow {
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1), 0 1px 5px rgba(0,0,0,0.05);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .dock-item {
+      @apply w-8 h-8;
+    }
+  }
 }
 
 @layer components {

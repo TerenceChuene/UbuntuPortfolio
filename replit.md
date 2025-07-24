@@ -26,12 +26,14 @@ Preferred communication style: Simple, everyday language.
 
 ### Desktop Interface
 The application simulates an Ubuntu desktop environment with:
-- Window management system with draggable, resizable windows
-- Application dock with launching capabilities
-- Top bar with system information and Activities overlay
-- Context menus and desktop interactions
-- Terminal emulator with custom command system
+- Responsive window management system with draggable, resizable windows
+- Mobile-responsive application dock with launching capabilities
+- Enhanced top bar with real device vitals and system information
+- Context menus and desktop interactions (desktop only)
+- Terminal emulator with extensive Linux command system
 - File manager with simulated file system
+- Real-time system monitoring and device information display
+- Fully responsive design supporting both desktop and mobile devices
 
 ## Key Components
 
@@ -42,10 +44,13 @@ The application simulates an Ubuntu desktop environment with:
 - Z-index management for window stacking
 
 ### Applications
-- **Terminal**: Interactive terminal with custom command system
+- **Terminal**: Interactive terminal with custom Linux commands and Easter eggs
 - **File Manager**: Navigable file system with portfolio content
-- **About Me**: Portfolio information display
-- **Browser/Editor**: Placeholder applications for future expansion
+- **About Me**: Detailed portfolio information display
+- **System Monitor**: Real-time device vitals and system information display
+- **Task Manager**: Process monitoring with CPU/memory usage simulation
+- **Calculator**: Fully functional calculator with Ubuntu-style design
+- **Browser/Editor/Settings**: Placeholder applications for future expansion
 
 ### Data Layer
 - In-memory storage implementation for development
@@ -101,3 +106,25 @@ The application simulates an Ubuntu desktop environment with:
 - Easy transition to PostgreSQL when database is provisioned
 
 The application is designed as a portfolio showcase with an interactive Ubuntu desktop interface, demonstrating both technical skills and creative presentation. The architecture supports easy extension with additional applications and real database integration.
+
+## Recent Changes
+
+### Enhanced System Integration (January 2024)
+- Added real device vitals integration using Browser APIs (Battery, Network Information, Performance)
+- Implemented System Monitor application showing real-time device information
+- Created Task Manager with simulated process monitoring
+- Added Calculator application with full mathematical functionality
+- Enhanced top bar with live system indicators (CPU cores, memory usage, battery level, network status)
+- Improved responsive design for mobile devices
+- Updated dock to display horizontally on mobile with optimized app selection
+- Made windows fullscreen on mobile devices for better usability
+- Enhanced Activities overlay with responsive grid layout
+
+### Technical Improvements
+- Integrated useSystemInfo hook for real device information access
+- Added mobile detection and responsive layouts throughout the interface
+- Improved window management for touch devices
+- Enhanced error handling and LSP diagnostics integration
+- Updated component architecture to support additional applications
+
+The Ubuntu desktop clone now provides a more authentic Linux experience with real system monitoring capabilities while maintaining full responsiveness across all device types.

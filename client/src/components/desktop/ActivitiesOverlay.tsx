@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { Terminal, Folder, Chrome, Settings, FileText, User } from "lucide-react";
+import { Terminal, Folder, Chrome, Settings, FileText, User, Activity, Calculator, Zap } from "lucide-react";
 import { WindowType } from "@/hooks/useWindowManager";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface ActivitiesOverlayProps {
   show: boolean;
@@ -11,7 +12,10 @@ interface ActivitiesOverlayProps {
 const applications = [
   { id: 'terminal', icon: Terminal, label: 'Terminal', type: 'terminal' as WindowType },
   { id: 'files', icon: Folder, label: 'Files', type: 'files' as WindowType },
-  { id: 'browser', icon: Chrome, label: 'Chrome', type: 'browser' as WindowType },
+  { id: 'browser', icon: Chrome, label: 'Firefox', type: 'browser' as WindowType },
+  { id: 'system-monitor', icon: Activity, label: 'System Monitor', type: 'system-monitor' as WindowType },
+  { id: 'task-manager', icon: Zap, label: 'Task Manager', type: 'task-manager' as WindowType },
+  { id: 'calculator', icon: Calculator, label: 'Calculator', type: 'calculator' as WindowType },
   { id: 'settings', icon: Settings, label: 'Settings', type: 'settings' as WindowType },
   { id: 'editor', icon: FileText, label: 'Text Editor', type: 'editor' as WindowType },
   { id: 'about', icon: User, label: 'About Me', type: 'about' as WindowType },
@@ -20,6 +24,7 @@ const applications = [
 export default function ActivitiesOverlay({ show, onHide, onAppClick }: ActivitiesOverlayProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (show && searchInputRef.current) {
@@ -67,7 +72,9 @@ export default function ActivitiesOverlay({ show, onHide, onAppClick }: Activiti
         
         {/* Application Grid */}
         <div className="flex-1 flex items-center justify-center">
-          <div className="grid grid-cols-6 gap-8 max-w-4xl animate-slide-up">
+          <div className={`grid gap-8 max-w-4xl animate-slide-up ${
+            isMobile ? 'grid-cols-3' : 'grid-cols-6'
+          }`}>
             {filteredApps.map((app) => {
               const Icon = app.icon;
               return (

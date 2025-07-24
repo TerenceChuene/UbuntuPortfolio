@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Volume2, Wifi, Battery, User } from "lucide-react";
+import { Volume2, Wifi, Battery, User, Cpu, HardDrive } from "lucide-react";
+import { useSystemInfo } from "@/hooks/useSystemInfo";
 
 interface TopBarProps {
   onActivitiesClick: () => void;
@@ -7,6 +8,7 @@ interface TopBarProps {
 
 export default function TopBar({ onActivitiesClick }: TopBarProps) {
   const [currentTime, setCurrentTime] = useState(new Date());
+  const systemInfo = useSystemInfo();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -49,17 +51,52 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
       </div>
       
       {/* System Indicators */}
-      <div className="flex items-center space-x-2">
-        <button className="p-1 rounded hover:bg-white/10 transition-colors">
+      <div className="flex items-center space-x-1">
+        {/* CPU Usage */}
+        <button 
+          className="flex items-center space-x-1 px-2 py-1 rounded hover:bg-white/10 transition-colors text-xs"
+          title={`CPU: ${systemInfo.device.hardwareConcurrency} cores`}
+        >
+          <Cpu size={12} />
+          <span>{systemInfo.device.hardwareConcurrency}</span>
+        </button>
+
+        {/* Memory Usage */}
+        <button 
+          className="flex items-center space-x-1 px-2 py-1 rounded hover:bg-white/10 transition-colors text-xs"
+          title={`Memory: ${systemInfo.memory.used}MB / ${systemInfo.memory.total}MB (${systemInfo.memory.percentage}%)`}
+        >
+          <HardDrive size={12} />
+          <span>{systemInfo.memory.percentage}%</span>
+        </button>
+
+        {/* Volume */}
+        <button className="p-1 rounded hover:bg-white/10 transition-colors" title="Volume">
           <Volume2 size={14} />
         </button>
-        <button className="p-1 rounded hover:bg-white/10 transition-colors">
+
+        {/* Network */}
+        <button 
+          className={`p-1 rounded hover:bg-white/10 transition-colors ${systemInfo.network.online ? 'text-green-400' : 'text-red-400'}`}
+          title={`Network: ${systemInfo.network.online ? 'Connected' : 'Disconnected'} (${systemInfo.network.effectiveType})`}
+        >
           <Wifi size={14} />
         </button>
-        <button className="p-1 rounded hover:bg-white/10 transition-colors">
-          <Battery size={14} />
+
+        {/* Battery */}
+        <button 
+          className={`flex items-center space-x-1 px-2 py-1 rounded hover:bg-white/10 transition-colors text-xs ${
+            systemInfo.battery.level > 50 ? 'text-green-400' : 
+            systemInfo.battery.level > 20 ? 'text-yellow-400' : 'text-red-400'
+          }`}
+          title={`Battery: ${systemInfo.battery.level}% ${systemInfo.battery.charging ? '(Charging)' : ''}`}
+        >
+          <Battery size={12} />
+          <span>{systemInfo.battery.level}%</span>
         </button>
-        <button className="p-1 rounded hover:bg-white/10 transition-colors">
+
+        {/* User */}
+        <button className="p-1 rounded hover:bg-white/10 transition-colors" title="User Account">
           <User size={14} />
         </button>
       </div>

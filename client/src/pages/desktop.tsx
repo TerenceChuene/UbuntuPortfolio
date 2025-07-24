@@ -5,6 +5,7 @@ import WindowManager from "@/components/desktop/WindowManager";
 import ActivitiesOverlay from "@/components/desktop/ActivitiesOverlay";
 import ContextMenu from "@/components/desktop/ContextMenu";
 import { useWindowManager } from "@/hooks/useWindowManager";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function Desktop() {
   const [showActivities, setShowActivities] = useState(false);
@@ -13,6 +14,7 @@ export default function Desktop() {
     y: 0,
     show: false
   });
+  const isMobile = useIsMobile();
 
   const {
     windows,
@@ -42,7 +44,9 @@ export default function Desktop() {
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-cover bg-center bg-no-repeat overflow-hidden"
+    <div className={`fixed inset-0 bg-cover bg-center bg-no-repeat overflow-hidden ${
+      isMobile ? 'pb-16' : ''
+    }`}
          style={{
            backgroundImage: `url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')`
          }}>
@@ -50,7 +54,7 @@ export default function Desktop() {
       {/* Desktop click area */}
       <div 
         className="absolute inset-0 z-0"
-        onContextMenu={handleDesktopRightClick}
+        onContextMenu={!isMobile ? handleDesktopRightClick : undefined}
         onClick={handleDesktopClick}
       />
 

@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 
-export type WindowType = 'terminal' | 'files' | 'about' | 'browser' | 'settings' | 'editor';
+export type WindowType = 'terminal' | 'files' | 'about' | 'browser' | 'settings' | 'editor' | 'system-monitor' | 'task-manager' | 'calculator';
 
 export interface WindowData {
   id: string;
@@ -60,6 +60,30 @@ const windowTemplates: Record<WindowType, Omit<WindowData, 'id' | 'x' | 'y' | 'z
     type: 'editor',
     title: 'Text Editor',
     width: 800,
+    height: 600,
+    isMinimized: false,
+    isMaximized: false,
+  },
+  'system-monitor': {
+    type: 'system-monitor',
+    title: 'System Monitor',
+    width: 900,
+    height: 700,
+    isMinimized: false,
+    isMaximized: false,
+  },
+  'task-manager': {
+    type: 'task-manager',
+    title: 'Task Manager',
+    width: 1000,
+    height: 700,
+    isMinimized: false,
+    isMaximized: false,
+  },
+  calculator: {
+    type: 'calculator',
+    title: 'Calculator',
+    width: 400,
     height: 600,
     isMinimized: false,
     isMaximized: false,

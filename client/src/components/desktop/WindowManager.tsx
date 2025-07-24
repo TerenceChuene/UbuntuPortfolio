@@ -3,7 +3,11 @@ import { Minus, Square, X } from "lucide-react";
 import Terminal from "@/components/applications/Terminal";
 import FileManager from "@/components/applications/FileManager";
 import AboutMe from "@/components/applications/AboutMe";
+import SystemMonitor from "@/components/applications/SystemMonitor";
+import TaskManager from "@/components/applications/TaskManager";
+import Calculator from "@/components/applications/Calculator";
 import { WindowData } from "@/hooks/useWindowManager";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface WindowManagerProps {
   windows: Map<string, WindowData>;
@@ -22,6 +26,7 @@ export default function WindowManager({
   onWindowMove,
   onWindowResize
 }: WindowManagerProps) {
+  const isMobile = useIsMobile();
   const [dragState, setDragState] = useState<{
     windowId: string | null;
     isDragging: boolean;
@@ -90,6 +95,12 @@ export default function WindowManager({
         return <FileManager />;
       case 'about':
         return <AboutMe />;
+      case 'system-monitor':
+        return <SystemMonitor />;
+      case 'task-manager':
+        return <TaskManager />;
+      case 'calculator':
+        return <Calculator />;
       default:
         return (
           <div className="flex-1 flex items-center justify-center text-gray-500">
@@ -116,6 +127,12 @@ export default function WindowManager({
         return '⚙️';
       case 'editor':
         return '📝';
+      case 'system-monitor':
+        return '📊';
+      case 'task-manager':
+        return '⚡';
+      case 'calculator':
+        return '🔢';
       default:
         return '◾';
     }
@@ -133,8 +150,16 @@ export default function WindowManager({
               windowRefs.current.delete(id);
             }
           }}
-          className="absolute bg-white rounded-lg window-shadow pointer-events-auto"
-          style={{
+          className={`absolute bg-white rounded-lg window-shadow pointer-events-auto transition-all duration-200 ${
+            isMobile ? 'inset-4' : ''
+          }`}
+          style={isMobile ? {
+            zIndex: activeWindow === id ? 1001 : 1000,
+            width: 'calc(100vw - 2rem)',
+            height: 'calc(100vh - 6rem)',
+            left: '1rem',
+            top: '3rem'
+          } : {
             left: window.x,
             top: window.y,
             width: window.width,
