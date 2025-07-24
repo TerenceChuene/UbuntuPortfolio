@@ -106,12 +106,17 @@ export function useWindowManager() {
     const id = generateWindowId();
     const windowCount = windows.size;
     
+    const isMobile = window.innerWidth < 768;
+    
     const newWindow: WindowData = {
       ...template,
       id,
-      x: 100 + (windowCount * 30),
-      y: 60 + (windowCount * 30),
+      x: isMobile ? 0 : 50 + (windowCount * 30),
+      y: isMobile ? 0 : 50 + (windowCount * 30),
+      width: isMobile ? window.innerWidth : window.innerWidth - 100,
+      height: isMobile ? window.innerHeight : window.innerHeight - 100,
       zIndex: nextZIndex,
+      isMaximized: isMobile,
     };
 
     setWindows(prev => new Map(prev).set(id, newWindow));

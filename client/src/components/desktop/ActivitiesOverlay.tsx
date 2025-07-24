@@ -40,7 +40,9 @@ export default function ActivitiesOverlay({ show, onHide, onAppClick }: Activiti
   );
 
   const handleBackdropClick = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget) {
+    // Close when clicking anywhere except on app icons
+    const target = e.target as HTMLElement;
+    if (!target.closest('.app-icon') && !target.closest('.search-input')) {
       onHide();
     }
   };
@@ -54,7 +56,7 @@ export default function ActivitiesOverlay({ show, onHide, onAppClick }: Activiti
 
   return (
     <div 
-      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 animate-fade-in"
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 animate-fade-in"
       onClick={handleBackdropClick}
     >
       <div className="h-full w-full flex flex-col">
@@ -66,7 +68,7 @@ export default function ActivitiesOverlay({ show, onHide, onAppClick }: Activiti
             placeholder="Type to search..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-96 px-4 py-3 rounded-lg bg-white text-gray-800 text-lg outline-none shadow-lg"
+            className="search-input w-96 px-4 py-3 rounded-lg bg-white text-gray-800 text-lg outline-none shadow-lg"
           />
         </div>
         
@@ -81,7 +83,7 @@ export default function ActivitiesOverlay({ show, onHide, onAppClick }: Activiti
                 <button
                   key={app.id}
                   onClick={() => handleAppClick(app.type)}
-                  className="flex flex-col items-center space-y-2 p-4 rounded-lg hover:bg-white/10 cursor-pointer transition-all duration-200 text-white hover:scale-105"
+                  className="app-icon flex flex-col items-center space-y-2 p-4 rounded-lg hover:bg-white/10 cursor-pointer transition-all duration-200 text-white hover:scale-105"
                 >
                   <Icon size={48} />
                   <span className="text-sm font-medium">{app.label}</span>

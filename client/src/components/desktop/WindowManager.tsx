@@ -160,13 +160,7 @@ export default function WindowManager({
           className={`absolute bg-white rounded-lg window-shadow pointer-events-auto transition-all duration-200 ${
             isMobile ? 'inset-4' : ''
           }`}
-          style={isMobile ? {
-            zIndex: activeWindow === id ? 1001 : 1000,
-            width: 'calc(100vw - 2rem)',
-            height: 'calc(100vh - 6rem)',
-            left: '1rem',
-            top: '3rem'
-          } : {
+          style={{
             left: window.x,
             top: window.y,
             width: window.width,
