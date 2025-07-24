@@ -50,7 +50,7 @@ export default function Desktop() {
 
   return (
     <div className={`fixed inset-0 bg-cover bg-center bg-no-repeat overflow-hidden ${
-      isMobile ? 'pb-16' : ''
+      isMobile ? 'pb-20' : ''
     }`}
          style={{
            backgroundImage: `url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')`

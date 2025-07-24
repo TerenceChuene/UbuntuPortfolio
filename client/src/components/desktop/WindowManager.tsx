@@ -157,9 +157,7 @@ export default function WindowManager({
               windowRefs.current.delete(id);
             }
           }}
-          className={`absolute bg-white rounded-lg window-shadow pointer-events-auto transition-all duration-200 ${
-            isMobile ? 'inset-4' : ''
-          }`}
+          className={`absolute bg-white ${isMobile ? 'rounded-none' : 'rounded-lg'} window-shadow pointer-events-auto transition-all duration-200`}
           style={{
             left: window.x,
             top: window.y,
@@ -171,43 +169,47 @@ export default function WindowManager({
         >
           {/* Window Header */}
           <div
-            className="window-header bg-gray-50 border-b rounded-t-lg px-4 py-2 flex items-center justify-between cursor-move select-none"
-            onMouseDown={(e) => handleMouseDown(e, id)}
+            className={`window-header bg-gray-50 border-b ${isMobile ? 'rounded-none' : 'rounded-t-lg'} px-4 py-2 flex items-center justify-between ${isMobile ? 'cursor-default' : 'cursor-move'} select-none`}
+            onMouseDown={isMobile ? undefined : (e) => handleMouseDown(e, id)}
           >
             <div className="flex items-center space-x-2">
               <span className="text-sm">{getWindowIcon(window.type)}</span>
               <span className="font-medium text-sm">{window.title}</span>
             </div>
             <div className="window-controls flex items-center space-x-1">
-              <button 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onWindowMinimize(id);
-                }}
-                className="w-3 h-3 bg-yellow-400 rounded-full hover:bg-yellow-500 transition-colors flex items-center justify-center"
-                title="Minimize"
-              >
-                <Minus size={8} className="opacity-0 hover:opacity-100 text-black" />
-              </button>
-              <button 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onWindowMaximize(id);
-                }}
-                className="w-3 h-3 bg-green-400 rounded-full hover:bg-green-500 transition-colors flex items-center justify-center"
-                title="Maximize"
-              >
-                <Square size={6} className="opacity-0 hover:opacity-100 text-black" />
-              </button>
+              {!isMobile && (
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onWindowMinimize(id);
+                  }}
+                  className="w-3 h-3 bg-yellow-400 rounded-full hover:bg-yellow-500 transition-colors flex items-center justify-center"
+                  title="Minimize"
+                >
+                  <Minus size={8} className="opacity-0 hover:opacity-100 text-black" />
+                </button>
+              )}
+              {!isMobile && (
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onWindowMaximize(id);
+                  }}
+                  className="w-3 h-3 bg-green-400 rounded-full hover:bg-green-500 transition-colors flex items-center justify-center"
+                  title="Maximize"
+                >
+                  <Square size={6} className="opacity-0 hover:opacity-100 text-black" />
+                </button>
+              )}
               <button 
                 onClick={(e) => {
                   e.stopPropagation();
                   onWindowClose(id);
                 }}
-                className="w-3 h-3 bg-red-500 rounded-full hover:bg-red-600 transition-colors flex items-center justify-center"
+                className={`${isMobile ? 'w-6 h-6 bg-red-500' : 'w-3 h-3 bg-red-500'} rounded-full hover:bg-red-600 transition-colors flex items-center justify-center`}
                 title="Close"
               >
-                <X size={8} className="opacity-0 hover:opacity-100 text-white" />
+                <X size={isMobile ? 14 : 8} className={`${isMobile ? 'text-white' : 'opacity-0 hover:opacity-100 text-white'}`} />
               </button>
             </div>
           </div>

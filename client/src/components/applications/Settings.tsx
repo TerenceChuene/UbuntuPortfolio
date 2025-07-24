@@ -19,6 +19,7 @@ import {
   Info
 } from "lucide-react";
 import { useSystemInfo } from "@/hooks/useSystemInfo";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const settingsCategories = [
   { id: 'sound', icon: Volume2, label: 'Sound', description: 'Volume levels, input and output devices' },
@@ -36,6 +37,7 @@ const settingsCategories = [
 export default function Settings() {
   const [selectedCategory, setSelectedCategory] = useState('about');
   const systemInfo = useSystemInfo();
+  const isMobile = useIsMobile();
 
   const renderCategoryContent = () => {
     switch (selectedCategory) {
@@ -208,49 +210,49 @@ export default function Settings() {
   };
 
   return (
-    <div className="flex h-full bg-white">
+    <div className={`flex h-full bg-white ${isMobile ? 'flex-col' : ''}`}>
       {/* Sidebar */}
-      <div className="w-80 bg-gray-50 border-r border-gray-200">
-        <div className="p-4">
+      <div className={`${isMobile ? 'w-full' : 'w-80'} bg-gray-50 border-r border-gray-200 ${isMobile ? 'max-h-48 overflow-y-auto' : ''}`}>
+        <div className={`${isMobile ? 'p-2' : 'p-4'}`}>
           <div className="relative">
             <input
               type="text"
               placeholder="Search settings"
-              className="w-full pl-8 pr-4 py-2 bg-white border border-gray-300 rounded-md text-sm"
+              className={`w-full pl-8 pr-4 ${isMobile ? 'py-1.5 text-xs' : 'py-2 text-sm'} bg-white border border-gray-300 rounded-md`}
             />
-            <SettingsIcon size={16} className="absolute left-2.5 top-2.5 text-gray-400" />
+            <SettingsIcon size={16} className="absolute left-2.5 top-1/2 transform -translate-y-1/2 text-gray-400" />
           </div>
         </div>
 
-        <div className="px-2">
+        <div className={`${isMobile ? 'px-1' : 'px-2'}`}>
           <button
             onClick={() => setSelectedCategory('about')}
-            className={`w-full flex items-center space-x-3 px-3 py-2 rounded-md text-left transition-colors ${
+            className={`w-full flex items-center space-x-3 ${isMobile ? 'px-2 py-1.5' : 'px-3 py-2'} rounded-md text-left transition-colors ${
               selectedCategory === 'about'
                 ? 'bg-orange-100 text-orange-700'
                 : 'text-gray-700 hover:bg-gray-100'
             }`}
           >
-            <Info size={20} />
-            <span className="font-medium">About</span>
+            <Info size={isMobile ? 16 : 20} />
+            <span className={`font-medium ${isMobile ? 'text-sm' : ''}`}>About</span>
           </button>
         </div>
 
-        <div className="px-2 mt-4">
+        <div className={`${isMobile ? 'px-1 mt-2 grid grid-cols-2 gap-1' : 'px-2 mt-4'}`}>
           {settingsCategories.map((category) => {
             const Icon = category.icon;
             return (
               <button
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`w-full flex items-center space-x-3 px-3 py-2 rounded-md text-left transition-colors ${
+                className={`w-full flex items-center space-x-2 ${isMobile ? 'px-2 py-1.5' : 'px-3 py-2'} rounded-md text-left transition-colors ${
                   selectedCategory === category.id
                     ? 'bg-orange-100 text-orange-700'
                     : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
-                <Icon size={20} />
-                <span className="font-medium">{category.label}</span>
+                <Icon size={isMobile ? 16 : 20} />
+                <span className={`font-medium ${isMobile ? 'text-xs' : ''}`}>{category.label}</span>
               </button>
             );
           })}
@@ -258,7 +260,9 @@ export default function Settings() {
       </div>
 
       {/* Main Content */}
-      {renderCategoryContent()}
+      <div className={`flex-1 ${isMobile ? 'overflow-y-auto' : ''}`}>
+        {renderCategoryContent()}
+      </div>
     </div>
   );
 }

@@ -243,3 +243,50 @@
   z-index: 35;
   background: transparent;
 }
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  /* Improve touch targets */
+  button {
+    min-height: 44px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Better text selection on mobile */
+  * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  input, textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+  
+  /* Smooth scrolling */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Prevent zoom on input focus */
+  input[type="text"], input[type="search"], textarea {
+    font-size: 16px;
+  }
+}
+
+/* Custom mobile dock animations */
+@media (max-width: 768px) {
+  .dock-item {
+    transform: scale(1);
+    transition: transform 0.1s ease;
+  }
+  
+  .dock-item:active {
+    transform: scale(0.95);
+  }
+}

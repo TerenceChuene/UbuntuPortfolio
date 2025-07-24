@@ -98,10 +98,11 @@ export default function AppMenu({ show, onHide, onAppClick, anchorPosition }: Ap
       ref={menuRef}
       className="fixed z-50 bg-gray-900 text-white rounded-xl shadow-2xl overflow-hidden"
       style={{
-        right: `${window.innerWidth - anchorPosition.x}px`,
-        top: `${anchorPosition.y + 10}px`,
-        width: '480px',
-        maxHeight: '600px',
+        right: window.innerWidth < 768 ? '8px' : `${window.innerWidth - anchorPosition.x}px`,
+        top: window.innerWidth < 768 ? '12px' : `${anchorPosition.y + 10}px`,
+        left: window.innerWidth < 768 ? '8px' : 'auto',
+        width: window.innerWidth < 768 ? 'auto' : '480px',
+        maxHeight: window.innerWidth < 768 ? 'calc(100vh - 80px)' : '600px',
       }}
     >
       {/* Header */}
@@ -133,7 +134,7 @@ export default function AppMenu({ show, onHide, onAppClick, anchorPosition }: Ap
             placeholder="Type to search..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-600 rounded-md text-sm outline-none focus:border-blue-500"
+            className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-600 rounded-md text-sm outline-none focus:border-blue-500"
           />
         </div>
       </div>
@@ -162,14 +163,14 @@ export default function AppMenu({ show, onHide, onAppClick, anchorPosition }: Ap
       {/* Applications */}
       <div className="p-4 max-h-80 overflow-y-auto">
         {viewMode === 'grid' ? (
-          <div className="grid grid-cols-4 gap-4">
+          <div className={`grid ${window.innerWidth < 768 ? 'grid-cols-3 gap-3' : 'grid-cols-4 gap-4'}`}>
             {filteredApps.map((app) => (
               <button
                 key={app.id}
                 onClick={() => handleAppClick(app.type)}
-                className="flex flex-col items-center space-y-2 p-3 rounded-lg hover:bg-gray-800 transition-colors"
+                className="flex flex-col items-center space-y-2 p-3 rounded-lg hover:bg-gray-800 active:bg-gray-700 transition-colors"
               >
-                <div className="text-2xl">{app.icon}</div>
+                <div className={window.innerWidth < 768 ? 'text-xl' : 'text-2xl'}>{app.icon}</div>
                 <span className="text-xs text-center leading-tight">{app.name}</span>
               </button>
             ))}
@@ -180,7 +181,7 @@ export default function AppMenu({ show, onHide, onAppClick, anchorPosition }: Ap
               <button
                 key={app.id}
                 onClick={() => handleAppClick(app.type)}
-                className="w-full flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-800 transition-colors text-left"
+                className="w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 active:bg-gray-700 transition-colors text-left"
               >
                 <div className="text-lg">{app.icon}</div>
                 <div className="flex-1">

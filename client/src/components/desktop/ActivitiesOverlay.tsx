@@ -61,32 +61,30 @@ export default function ActivitiesOverlay({ show, onHide, onAppClick }: Activiti
     >
       <div className="h-full w-full flex flex-col">
         {/* Search Bar */}
-        <div className="flex justify-center pt-20">
+        <div className={`flex justify-center ${isMobile ? 'pt-16 px-4' : 'pt-20'}`}>
           <input
             ref={searchInputRef}
             type="text"
             placeholder="Type to search..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="search-input w-96 px-4 py-3 rounded-lg bg-white text-gray-800 text-lg outline-none shadow-lg"
+            className={`search-input ${isMobile ? 'w-full max-w-sm px-3 py-2 text-base' : 'w-96 px-4 py-3 text-lg'} rounded-lg bg-white text-gray-800 outline-none shadow-lg`}
           />
         </div>
         
         {/* Application Grid */}
-        <div className="flex-1 flex items-center justify-center">
-          <div className={`grid gap-8 max-w-4xl animate-slide-up ${
-            isMobile ? 'grid-cols-3' : 'grid-cols-6'
-          }`}>
+        <div className="flex-1 flex items-center justify-center px-4">
+          <div className={`grid ${isMobile ? 'gap-4 grid-cols-3' : 'gap-8 grid-cols-6'} max-w-4xl animate-slide-up`}>
             {filteredApps.map((app) => {
               const Icon = app.icon;
               return (
                 <button
                   key={app.id}
                   onClick={() => handleAppClick(app.type)}
-                  className="app-icon flex flex-col items-center space-y-2 p-4 rounded-lg hover:bg-white/10 cursor-pointer transition-all duration-200 text-white hover:scale-105"
+                  className={`app-icon flex flex-col items-center ${isMobile ? 'space-y-1 p-3' : 'space-y-2 p-4'} rounded-lg hover:bg-white/10 active:bg-white/20 cursor-pointer transition-all duration-200 text-white ${isMobile ? 'active:scale-95' : 'hover:scale-105'}`}
                 >
-                  <Icon size={48} />
-                  <span className="text-sm font-medium">{app.label}</span>
+                  <Icon size={isMobile ? 32 : 48} />
+                  <span className={`${isMobile ? 'text-xs' : 'text-sm'} font-medium text-center leading-tight`}>{app.label}</span>
                 </button>
               );
             })}
