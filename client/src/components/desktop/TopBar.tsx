@@ -1,16 +1,21 @@
 import { useState, useEffect } from "react";
-import { Volume2, Wifi, Battery, User, Cpu, HardDrive } from "lucide-react";
+import { Volume2, Wifi, Battery, User, Cpu, HardDrive, Grid3X3 } from "lucide-react";
 import { useSystemInfo } from "@/hooks/useSystemInfo";
 import UtilityPopup from "./UtilityPopup";
+import AppMenu from "./AppMenu";
+import { WindowType } from "@/hooks/useWindowManager";
 
 interface TopBarProps {
   onActivitiesClick: () => void;
+  onAppClick: (type: WindowType) => void;
 }
 
-export default function TopBar({ onActivitiesClick }: TopBarProps) {
+export default function TopBar({ onActivitiesClick, onAppClick }: TopBarProps) {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [showUtilityPopup, setShowUtilityPopup] = useState(false);
+  const [showAppMenu, setShowAppMenu] = useState(false);
   const [popupAnchor, setPopupAnchor] = useState({ x: 0, y: 0 });
+  const [appMenuAnchor, setAppMenuAnchor] = useState({ x: 0, y: 0 });
   const systemInfo = useSystemInfo();
 
   useEffect(() => {
@@ -41,6 +46,14 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     setPopupAnchor({ x: rect.right, y: rect.bottom });
     setShowUtilityPopup(!showUtilityPopup);
+    setShowAppMenu(false);
+  };
+
+  const handleAppMenuClick = (e: React.MouseEvent) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    setAppMenuAnchor({ x: rect.right, y: rect.bottom });
+    setShowAppMenu(!showAppMenu);
+    setShowUtilityPopup(false);
   };
 
   return (
@@ -111,6 +124,15 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
           <span>{systemInfo.battery.level}%</span>
         </button>
 
+        {/* App Menu */}
+        <button 
+          onClick={handleAppMenuClick}
+          className="p-1 rounded hover:bg-white/10 transition-colors" 
+          title="Show Applications"
+        >
+          <Grid3X3 size={14} />
+        </button>
+
         {/* User */}
         <button 
           onClick={handleUtilityClick}
@@ -127,6 +149,14 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
         show={showUtilityPopup}
         onHide={() => setShowUtilityPopup(false)}
         anchorPosition={popupAnchor}
+      />
+
+      {/* App Menu */}
+      <AppMenu 
+        show={showAppMenu}
+        onHide={() => setShowAppMenu(false)}
+        onAppClick={onAppClick}
+        anchorPosition={appMenuAnchor}
       />
     </>
   );

@@ -61,7 +61,7 @@ export default function Desktop() {
       />
 
       {/* Top Bar */}
-      <TopBar onActivitiesClick={toggleActivities} />
+      <TopBar onActivitiesClick={toggleActivities} onAppClick={createWindow} />
 
       {/* Dock */}
       <Dock 

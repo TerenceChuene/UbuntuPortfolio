@@ -6,6 +6,7 @@ import AboutMe from "@/components/applications/AboutMe";
 import SystemMonitor from "@/components/applications/SystemMonitor";
 import TaskManager from "@/components/applications/TaskManager";
 import Calculator from "@/components/applications/Calculator";
+import Settings from "@/components/applications/Settings";
 import { WindowData } from "@/hooks/useWindowManager";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -105,6 +106,8 @@ export default function WindowManager({
         return <TaskManager />;
       case 'calculator':
         return <Calculator />;
+      case 'settings':
+        return <Settings />;
       default:
         return (
           <div className="flex-1 flex items-center justify-center text-gray-500">
