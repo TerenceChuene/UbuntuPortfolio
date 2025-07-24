@@ -184,14 +184,27 @@ export function useWindowManager() {
       if (!window) return prev;
       
       const newWindows = new Map(prev);
-      newWindows.set(id, { 
-        ...window, 
-        isMaximized: !window.isMaximized,
-        x: window.isMaximized ? 100 : 0,
-        y: window.isMaximized ? 60 : 40,
-        width: window.isMaximized ? windowTemplates[window.type].width : window.width || 800,
-        height: window.isMaximized ? windowTemplates[window.type].height : window.height || 600
-      });
+      if (window.isMaximized) {
+        // Restore to original size
+        newWindows.set(id, { 
+          ...window, 
+          isMaximized: false,
+          x: 100,
+          y: 60,
+          width: windowTemplates[window.type].width,
+          height: windowTemplates[window.type].height
+        });
+      } else {
+        // Maximize to full screen (minus top bar and dock)
+        newWindows.set(id, { 
+          ...window, 
+          isMaximized: true,
+          x: 0,
+          y: 40,
+          width: globalThis.innerWidth || 1200,
+          height: (globalThis.innerHeight || 800) - 120
+        });
+      }
       return newWindows;
     });
   }, []);

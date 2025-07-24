@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Volume2, Wifi, Battery, User, Cpu, HardDrive } from "lucide-react";
 import { useSystemInfo } from "@/hooks/useSystemInfo";
+import UtilityPopup from "./UtilityPopup";
 
 interface TopBarProps {
   onActivitiesClick: () => void;
@@ -8,6 +9,8 @@ interface TopBarProps {
 
 export default function TopBar({ onActivitiesClick }: TopBarProps) {
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [showUtilityPopup, setShowUtilityPopup] = useState(false);
+  const [popupAnchor, setPopupAnchor] = useState({ x: 0, y: 0 });
   const systemInfo = useSystemInfo();
 
   useEffect(() => {
@@ -34,8 +37,15 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
     });
   };
 
+  const handleUtilityClick = (e: React.MouseEvent) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    setPopupAnchor({ x: rect.right, y: rect.bottom });
+    setShowUtilityPopup(!showUtilityPopup);
+  };
+
   return (
-    <div className="fixed top-0 left-0 right-0 h-10 bg-black/95 backdrop-blur-sm text-white flex items-center justify-between px-4 z-50">
+    <>
+      <div className="fixed top-0 left-0 right-0 h-10 bg-black/95 backdrop-blur-sm text-white flex items-center justify-between px-4 z-50">
       {/* Activities Button */}
       <button 
         onClick={onActivitiesClick}
@@ -71,12 +81,17 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
         </button>
 
         {/* Volume */}
-        <button className="p-1 rounded hover:bg-white/10 transition-colors" title="Volume">
+        <button 
+          onClick={handleUtilityClick}
+          className="p-1 rounded hover:bg-white/10 transition-colors" 
+          title="Volume"
+        >
           <Volume2 size={14} />
         </button>
 
         {/* Network */}
         <button 
+          onClick={handleUtilityClick}
           className={`p-1 rounded hover:bg-white/10 transition-colors ${systemInfo.network.online ? 'text-green-400' : 'text-red-400'}`}
           title={`Network: ${systemInfo.network.online ? 'Connected' : 'Disconnected'} (${systemInfo.network.effectiveType})`}
         >
@@ -85,6 +100,7 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
 
         {/* Battery */}
         <button 
+          onClick={handleUtilityClick}
           className={`flex items-center space-x-1 px-2 py-1 rounded hover:bg-white/10 transition-colors text-xs ${
             systemInfo.battery.level > 50 ? 'text-green-400' : 
             systemInfo.battery.level > 20 ? 'text-yellow-400' : 'text-red-400'
@@ -96,10 +112,22 @@ export default function TopBar({ onActivitiesClick }: TopBarProps) {
         </button>
 
         {/* User */}
-        <button className="p-1 rounded hover:bg-white/10 transition-colors" title="User Account">
+        <button 
+          onClick={handleUtilityClick}
+          className="p-1 rounded hover:bg-white/10 transition-colors" 
+          title="User Account"
+        >
           <User size={14} />
         </button>
       </div>
-    </div>
+      </div>
+
+      {/* Utility Popup */}
+      <UtilityPopup 
+        show={showUtilityPopup}
+        onHide={() => setShowUtilityPopup(false)}
+        anchorPosition={popupAnchor}
+      />
+    </>
   );
 }

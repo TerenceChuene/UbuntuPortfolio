@@ -23,7 +23,9 @@ export default function Desktop() {
     closeWindow,
     focusWindow,
     updateWindowPosition,
-    updateWindowSize
+    updateWindowSize,
+    minimizeWindow,
+    maximizeWindow
   } = useWindowManager();
 
   const handleDesktopRightClick = useCallback((e: React.MouseEvent) => {
@@ -75,6 +77,8 @@ export default function Desktop() {
         onWindowFocus={focusWindow}
         onWindowMove={updateWindowPosition}
         onWindowResize={updateWindowSize}
+        onWindowMinimize={minimizeWindow}
+        onWindowMaximize={maximizeWindow}
       />
 
       {/* Activities Overview */}

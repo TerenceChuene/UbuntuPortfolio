@@ -16,6 +16,8 @@ interface WindowManagerProps {
   onWindowFocus: (id: string) => void;
   onWindowMove: (id: string, x: number, y: number) => void;
   onWindowResize: (id: string, width: number, height: number) => void;
+  onWindowMinimize: (id: string) => void;
+  onWindowMaximize: (id: string) => void;
 }
 
 export default function WindowManager({
@@ -24,7 +26,9 @@ export default function WindowManager({
   onWindowClose,
   onWindowFocus,
   onWindowMove,
-  onWindowResize
+  onWindowResize,
+  onWindowMinimize,
+  onWindowMaximize
 }: WindowManagerProps) {
   const isMobile = useIsMobile();
   const [dragState, setDragState] = useState<{
@@ -140,7 +144,7 @@ export default function WindowManager({
 
   return (
     <div className="fixed inset-0 pointer-events-none z-30">
-      {Array.from(windows.entries()).map(([id, window]) => (
+      {Array.from(windows.entries()).filter(([id, window]) => !window.isMinimized).map(([id, window]) => (
         <div
           key={id}
           ref={(el) => {
@@ -178,17 +182,35 @@ export default function WindowManager({
               <span className="font-medium text-sm">{window.title}</span>
             </div>
             <div className="window-controls flex items-center space-x-1">
-              <button className="w-3 h-3 bg-yellow-400 rounded-full hover:bg-yellow-500 transition-colors">
-                <Minus size={8} className="mx-auto opacity-0 hover:opacity-100" />
-              </button>
-              <button className="w-3 h-3 bg-green-400 rounded-full hover:bg-green-500 transition-colors">
-                <Square size={6} className="mx-auto opacity-0 hover:opacity-100" />
+              <button 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onWindowMinimize(id);
+                }}
+                className="w-3 h-3 bg-yellow-400 rounded-full hover:bg-yellow-500 transition-colors flex items-center justify-center"
+                title="Minimize"
+              >
+                <Minus size={8} className="opacity-0 hover:opacity-100 text-black" />
               </button>
               <button 
-                onClick={() => onWindowClose(id)}
-                className="w-3 h-3 bg-red-500 rounded-full hover:bg-red-600 transition-colors"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onWindowMaximize(id);
+                }}
+                className="w-3 h-3 bg-green-400 rounded-full hover:bg-green-500 transition-colors flex items-center justify-center"
+                title="Maximize"
               >
-                <X size={8} className="mx-auto opacity-0 hover:opacity-100 text-white" />
+                <Square size={6} className="opacity-0 hover:opacity-100 text-black" />
+              </button>
+              <button 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onWindowClose(id);
+                }}
+                className="w-3 h-3 bg-red-500 rounded-full hover:bg-red-600 transition-colors flex items-center justify-center"
+                title="Close"
+              >
+                <X size={8} className="opacity-0 hover:opacity-100 text-white" />
               </button>
             </div>
           </div>
