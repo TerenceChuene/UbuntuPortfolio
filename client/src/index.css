@@ -232,3 +232,14 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Dock hover area for auto-reveal */
+.dock-hover-area {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 100vh;
+  z-index: 35;
+  background: transparent;
+}

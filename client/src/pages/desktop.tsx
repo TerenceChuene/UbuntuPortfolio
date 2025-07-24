@@ -28,6 +28,9 @@ export default function Desktop() {
     maximizeWindow
   } = useWindowManager();
 
+  // Check if any windows are maximized
+  const hasMaximizedWindows = Array.from(windows.values()).some(window => window.isMaximized);
+
   const handleDesktopRightClick = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
     setContextMenu({
@@ -67,6 +70,7 @@ export default function Desktop() {
       <Dock 
         onAppClick={createWindow}
         openWindows={windows}
+        hasMaximizedWindows={hasMaximizedWindows}
       />
 
       {/* Window Manager */}

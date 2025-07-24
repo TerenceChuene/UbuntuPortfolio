@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Terminal, Folder, Chrome, Settings, FileText, User, Grid3X3, Activity, Calculator, Zap } from "lucide-react";
 import { WindowType } from "@/hooks/useWindowManager";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -5,6 +6,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 interface DockProps {
   onAppClick: (appType: WindowType) => void;
   openWindows: Map<string, any>;
+  hasMaximizedWindows: boolean;
 }
 
 const dockApps = [
@@ -20,8 +22,10 @@ const dockApps = [
   { id: 'about', icon: User, label: 'About Me', type: 'about' as WindowType, color: 'text-white' },
 ];
 
-export default function Dock({ onAppClick, openWindows }: DockProps) {
+export default function Dock({ onAppClick, openWindows, hasMaximizedWindows }: DockProps) {
   const isMobile = useIsMobile();
+  const [isHovered, setIsHovered] = useState(false);
+  const [forceShow, setForceShow] = useState(false);
   
   const hasOpenWindow = (appType: WindowType | null) => {
     if (!appType) return false;
@@ -31,13 +35,54 @@ export default function Dock({ onAppClick, openWindows }: DockProps) {
   // Show fewer apps on mobile
   const displayApps = isMobile ? dockApps.slice(0, 6) : dockApps;
 
+  // Auto-hide logic: hide when maximized windows exist and not hovered
+  const shouldHide = hasMaximizedWindows && !isHovered && !forceShow && !isMobile;
+
+  useEffect(() => {
+    if (!hasMaximizedWindows) {
+      setForceShow(false);
+    }
+  }, [hasMaximizedWindows]);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    if (hasMaximizedWindows) {
+      setForceShow(true);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    // Keep showing briefly after mouse leaves
+    setTimeout(() => {
+      if (!isHovered) {
+        setForceShow(false);
+      }
+    }, 500);
+  };
+
   return (
-    <div className={`fixed bg-black/90 backdrop-blur-sm rounded-xl p-2 dock-shadow z-40 ${
-      isMobile 
-        ? 'bottom-2 left-1/2 transform -translate-x-1/2 flex-row' 
-        : 'left-2 top-1/2 transform -translate-y-1/2 flex-col'
-    }`}>
-      <div className={`flex ${isMobile ? 'flex-row space-x-2' : 'flex-col space-y-2'}`}>
+    <>
+      {/* Hover area for dock reveal */}
+      {!isMobile && hasMaximizedWindows && (
+        <div 
+          className="dock-hover-area"
+          onMouseEnter={handleMouseEnter}
+        />
+      )}
+      
+      <div 
+        className={`fixed bg-black/90 backdrop-blur-sm rounded-xl dock-shadow z-40 transition-all duration-300 ${
+          isMobile 
+            ? 'bottom-2 left-1/2 transform -translate-x-1/2 flex-row p-1.5' 
+            : `left-2 top-1/2 transform -translate-y-1/2 flex-col p-2 ${
+                shouldHide ? '-translate-x-16 opacity-30' : 'translate-x-0 opacity-100'
+              }`
+        }`}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+      <div className={`flex ${isMobile ? 'flex-row space-x-1.5' : 'flex-col space-y-1.5'}`}>
         {displayApps.map((app) => {
           const Icon = app.icon;
           const hasIndicator = hasOpenWindow(app.type);
@@ -47,16 +92,17 @@ export default function Dock({ onAppClick, openWindows }: DockProps) {
               key={app.id}
               onClick={() => app.type && onAppClick(app.type)}
               className={`dock-item relative ${
-                isMobile ? 'w-10 h-10' : 'w-12 h-12'
-              } rounded-lg flex items-center justify-center ${app.color} hover:text-gray-300 transition-all duration-200`}
+                isMobile ? 'w-9 h-9' : 'w-11 h-11'
+              } rounded-lg flex items-center justify-center ${app.color} hover:text-gray-300 hover:bg-white/10 transition-all duration-200 hover:scale-110`}
               title={app.label}
             >
-              <Icon size={isMobile ? 16 : 20} />
+              <Icon size={isMobile ? 15 : 18} />
               {hasIndicator && <div className="dock-indicator" />}
             </button>
           );
         })}
       </div>
-    </div>
+      </div>
+    </>
   );
 }
