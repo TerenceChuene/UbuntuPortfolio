@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ubuntu-orange: #e95420;
+  --ubuntu-aubergine: #77216f;
+  --ubuntu-dark: #2c001e;
+  --ubuntu-chrome: #1e1e1e;
+  --ubuntu-panel: #3d3d3d;
+  --ubuntu-light: #f7f7f7;
+  --wallpaper: url("/wallpapers/ubuntu-wallpaper.png");
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ubuntu), Ubuntu, sans-serif;
+  background: #1a1a1a;
+  color: #f5f5f5;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.desktop-wallpaper {
+  background-image: var(--wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.window-chrome {
+  background: #2d2d2d;
+}
+
+/* Yaru symbolic icons rendered as white on dark chrome */
+.status-symbolic {
+  filter: invert(1);
+}
+
+.dock-item:active {
+  transform: scale(0.92);
+}
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+.terminal-scroll {
+  user-select: text;
+}
+
+.terminal-scroll ::selection {
+  background: rgba(233, 84, 32, 0.45);
+}
